@@ -46,7 +46,7 @@
 
         <div class="actions">
           <a class="button" href="https://smp.tebuireng4.com/" rel="noopener">
-            Buka situs baru
+            <span data-primary-label>Buka situs baru</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"
               stroke-linejoin="miter" aria-hidden="true">
               <path d="M5 12h14"></path>
@@ -55,6 +55,8 @@
           </a>
           <button class="button button-quiet" type="button" data-copy>Salin alamat</button>
         </div>
+
+        <p class="note" id="pwa-note" hidden></p>
 
         <div class="redirect" hidden>
           <p class="countdown" id="countdown" aria-live="off">
@@ -80,7 +82,10 @@
     <script>
       (() => {
         const notice = document.querySelector('.notice');
+        const destinationLink = document.querySelector('.destination[href]');
         const primary = document.querySelector('.button[href]');
+        const primaryLabel = primary?.querySelector('[data-primary-label]');
+        const pwaNote = document.getElementById('pwa-note');
         const redirect = document.querySelector('.redirect');
         const countdown = document.getElementById('countdown');
         const seconds = document.getElementById('countdown-seconds');
@@ -88,9 +93,20 @@
         const cancel = document.getElementById('cancel-redirect');
         const copy = document.querySelector('[data-copy]');
 
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.getRegistrations().then((registrations) => {
+            registrations.forEach((registration) => registration.unregister());
+          }).catch(() => {});
+        }
+
         if (!notice || !primary || !redirect || !countdown || !seconds || !bar || !cancel) return;
 
         const destination = primary.href;
+        const isStandalone =
+          window.matchMedia('(display-mode: standalone)').matches ||
+          window.matchMedia('(display-mode: minimal-ui)').matches ||
+          window.navigator.standalone === true;
+        const isAndroid = /Android/i.test(navigator.userAgent);
         const total = Math.max(1, Number(notice.dataset.countdown) || 60);
         let remaining = total;
         let timer = null;
@@ -116,9 +132,49 @@
           paint();
         };
 
-        redirect.hidden = false;
-        paint();
-        timer = window.setInterval(tick, 1000);
+        if (isStandalone) {
+          redirect.hidden = true;
+
+          if (destinationLink) {
+            destinationLink.target = '_blank';
+            destinationLink.rel = 'noopener noreferrer';
+          }
+
+          if (primaryLabel) {
+            primaryLabel.textContent = 'Buka di browser';
+          }
+
+          if (isAndroid) {
+            try {
+              const parsed = new URL(destination);
+              primary.href =
+                `intent://${parsed.host}${parsed.pathname}${parsed.search}${parsed.hash}` +
+                `#Intent;scheme=${parsed.protocol.replace(':', '')};` +
+                'action=android.intent.action.VIEW;' +
+                'category=android.intent.category.BROWSABLE;' +
+                'package=com.android.chrome;' +
+                `S.browser_fallback_url=${encodeURIComponent(destination)};end`;
+              primary.removeAttribute('target');
+            } catch {
+              primary.target = '_blank';
+              primary.rel = 'noopener noreferrer';
+            }
+          } else {
+            primary.target = '_blank';
+            primary.rel = 'noopener noreferrer';
+          }
+
+          if (pwaNote) {
+            pwaNote.hidden = false;
+            pwaNote.textContent = isAndroid
+              ? 'Anda membuka dari aplikasi lama. Ketuk "Buka di browser" di atas (atau menu ⋮ → Buka di Chrome) agar aplikasi baru bisa diinstal.'
+              : 'Anda membuka dari aplikasi lama. Ketuk "Buka di browser" di atas atau salin alamat lalu buka di Safari/browser agar aplikasi baru bisa diinstal.';
+          }
+        } else {
+          redirect.hidden = false;
+          paint();
+          timer = window.setInterval(tick, 1000);
+        }
 
         cancel.addEventListener('click', () => {
           stopTimer();

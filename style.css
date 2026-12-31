@@ -420,6 +420,10 @@ body {
 	color: var(--ink);
 }
 
+.note[hidden] {
+	display: none;
+}
+
 /* Footer */
 .footer {
 	display: flex;
