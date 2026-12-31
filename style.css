@@ -197,28 +197,12 @@ body {
 	gap: 18px;
 	width: 100%;
 	margin-top: 30px;
-	padding: 15px 16px 15px 18px;
+	padding: 15px 18px;
 	background: var(--surface);
 	color: var(--ink);
 	border: var(--border);
 	border-radius: 12px;
 	box-shadow: 6px 6px 0 var(--ink);
-	text-decoration: none;
-	transition:
-		transform 140ms ease,
-		box-shadow 140ms ease,
-		background-color 140ms ease;
-}
-
-.destination:hover {
-	background: #ffffff;
-	box-shadow: 9px 9px 0 var(--ink);
-	transform: translate(-2px, -2px);
-}
-
-.destination:active {
-	box-shadow: 2px 2px 0 var(--ink);
-	transform: translate(3px, 3px);
 }
 
 .destination-text {
@@ -226,6 +210,7 @@ body {
 	flex-direction: column;
 	align-items: flex-start;
 	gap: 6px;
+	flex: 1 1 auto;
 	min-width: 0;
 }
 
@@ -249,33 +234,7 @@ body {
 	font-weight: 700;
 	line-height: 1.35;
 	overflow-wrap: anywhere;
-}
-
-.destination-arrow {
-	flex: 0 0 auto;
-	display: grid;
-	place-items: center;
-	width: 46px;
-	height: 46px;
-	background: var(--ink);
-	color: var(--bg);
-	border: 3px solid var(--ink);
-	border-radius: 10px;
-	transition:
-		transform 140ms ease,
-		background-color 140ms ease,
-		color 140ms ease;
-}
-
-.destination-arrow svg {
-	width: 22px;
-	height: 22px;
-}
-
-.destination:hover .destination-arrow {
-	background: var(--accent);
-	color: var(--ink);
-	transform: translateX(4px);
+	user-select: all;
 }
 
 /* Tombol */
@@ -344,73 +303,72 @@ body {
 	box-shadow: 2px 2px 0 var(--ink);
 }
 
-/* Hitung mundur */
-.redirect {
+/* Panduan penghapusan & instalasi */
+.tutorials {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 14px;
 	width: 100%;
-	margin-top: 28px;
-	padding-top: 20px;
+	margin-top: 26px;
+	padding-top: 22px;
 	border-top: 2px dashed var(--ink);
 }
 
-.redirect[hidden] {
-	display: none;
+.tutorial-card {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 10px;
+	padding: 16px;
+	background: #fff9db;
+	border: 2.5px solid var(--ink);
+	border-radius: 12px;
+	box-shadow: 4px 4px 0 var(--ink);
 }
 
-.countdown {
-	margin: 0 0 12px;
-	font-family: var(--font-mono);
-	font-size: 0.8rem;
-	font-weight: 600;
-	line-height: 1.8;
-	color: var(--ink-soft);
-}
-
-.countdown strong {
-	color: var(--ink);
-	font-weight: 800;
-	font-variant-numeric: tabular-nums;
-}
-
-.cancel {
-	padding: 2px 9px;
-	background: var(--surface);
-	color: var(--ink);
+.tutorial-badge {
+	display: inline-block;
+	padding: 3px 9px;
 	border: 2px solid var(--ink);
 	border-radius: 6px;
-	box-shadow: 2px 2px 0 var(--ink);
-	font: inherit;
-	font-weight: 700;
-	cursor: pointer;
-	transition:
-		transform 120ms ease,
-		box-shadow 120ms ease,
-		background-color 120ms ease;
+	font-family: var(--font-mono);
+	font-size: 0.66rem;
+	font-weight: 800;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--ink);
 }
 
-.cancel:hover {
+.tutorial-badge-old {
 	background: var(--accent);
 }
 
-.cancel:active {
-	box-shadow: 0 0 0 var(--ink);
-	transform: translate(2px, 2px);
+.tutorial-badge-new {
+	background: var(--blue);
 }
 
-.progress {
-	height: 16px;
-	background: var(--surface);
-	border: var(--border);
-	border-radius: 999px;
-	overflow: hidden;
+.tutorial-title {
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: 1.05rem;
+	font-weight: 900;
+	line-height: 1.2;
+	text-transform: uppercase;
+	letter-spacing: -0.01em;
 }
 
-.progress-bar {
-	display: block;
-	height: 100%;
-	background: repeating-linear-gradient(-45deg, var(--accent) 0 10px, var(--accent-2) 10px 20px);
-	transform-origin: left center;
-	transform: scaleX(1);
-	transition: transform 1s linear;
+.tutorial-list {
+	margin: 0;
+	padding-left: 1.15rem;
+	display: grid;
+	gap: 8px;
+	font-size: 0.88rem;
+	line-height: 1.5;
+	color: var(--ink-soft);
+}
+
+.tutorial-list strong {
+	color: var(--ink);
 }
 
 .note {
@@ -424,32 +382,6 @@ body {
 	font-weight: 600;
 	line-height: 1.55;
 	color: var(--ink);
-}
-
-.note[hidden] {
-	display: none;
-}
-
-.pwa-guide-title {
-	margin: 0 0 4px;
-	font-family: var(--font-mono);
-	font-size: 0.74rem;
-	font-weight: 800;
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
-}
-
-.pwa-guide-text {
-	margin: 0 0 8px;
-	font-weight: 500;
-	color: var(--ink-soft);
-}
-
-.pwa-steps {
-	margin: 0;
-	padding-left: 1.25rem;
-	display: grid;
-	gap: 4px;
 }
 
 /* Footer */
@@ -543,20 +475,9 @@ body {
 	}
 
 	.destination {
-		gap: 12px;
 		margin-top: 22px;
-		padding: 12px 13px;
+		padding: 13px 14px;
 		box-shadow: 5px 5px 0 var(--ink);
-	}
-
-	.destination-arrow {
-		width: 38px;
-		height: 38px;
-	}
-
-	.destination-arrow svg {
-		width: 19px;
-		height: 19px;
 	}
 
 	.actions {
@@ -578,23 +499,20 @@ body {
 		box-shadow: 4px 4px 0 var(--ink);
 	}
 
-	.redirect {
+	.tutorials {
+		grid-template-columns: 1fr;
+		gap: 12px;
 		margin-top: 22px;
-		padding-top: 16px;
+		padding-top: 18px;
 	}
 
-	.countdown {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 8px 10px;
-		font-size: 0.78rem;
-		line-height: 1.6;
+	.tutorial-card {
+		padding: 14px;
+		box-shadow: 3px 3px 0 var(--ink);
 	}
 
-	.cancel {
-		min-height: 34px;
-		padding: 5px 12px;
+	.tutorial-list {
+		font-size: 0.85rem;
 	}
 
 	.footer {
