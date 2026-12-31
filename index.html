@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, follow">
+    <meta name="color-scheme" content="light">
+    <title>Halaman sudah pindah</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+
+  <body>
+    <div class="sheet">
+      <header class="masthead">
+        <span class="masthead-label">Pemberitahuan pengalihan</span>
+        <span class="masthead-meta">SMPIT Tebuireng 4</span>
+      </header>
+
+      <main class="notice" data-countdown="60">
+        <div class="notice-top">
+          <p class="kicker">www.smptebuireng4.web.id/</p>
+          <span class="badge" aria-hidden="true">Pindah!</span>
+        </div>
+
+        <h1 class="title">Aplikasi ini sudah <em>pindah</em>.</h1>
+
+        <p class="lead">
+          Aplikasi lama tidak dipakai lagi. Versi terbaru Aplikasi ini ada di alamat baru di bawah. Hapus Aplikasi lama
+          dan install aplikasi terbaru.
+        </p>
+
+        <a class="destination" href="https://smp.tebuireng4.com/" rel="noopener">
+          <span class="destination-text">
+            <span class="destination-label">Aplikasi baru</span>
+            <span class="destination-url">https://smp.tebuireng4.com/</span>
+          </span>
+          <span class="destination-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"
+              stroke-linejoin="miter">
+              <path d="M5 12h14"></path>
+              <path d="M13 6l6 6-6 6"></path>
+            </svg>
+          </span>
+        </a>
+
+        <div class="actions">
+          <a class="button" href="https://smp.tebuireng4.com/" rel="noopener">
+            Buka situs baru
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"
+              stroke-linejoin="miter" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="M13 6l6 6-6 6"></path>
+            </svg>
+          </a>
+          <button class="button button-quiet" type="button" data-copy>Salin alamat</button>
+        </div>
+
+        <div class="redirect" hidden>
+          <p class="countdown" id="countdown" aria-live="off">
+            Dialihkan otomatis dalam <strong id="countdown-seconds">60</strong> detik.
+            <button class="cancel" type="button" id="cancel-redirect">Batalkan</button>
+          </p>
+          <div class="progress" aria-hidden="true">
+            <span class="progress-bar" id="countdown-bar"></span>
+          </div>
+        </div>
+
+        <noscript>
+          <p class="note">JavaScript nonaktif. Buka situs baru lewat tombol di atas.</p>
+        </noscript>
+      </main>
+
+      <footer class="footer">
+        <span>&copy;2027 GWA</span>
+        <!-- <a href="/">Kembali ke beranda</a> -->
+      </footer>
+    </div>
+
+    <script>
+      (() => {
+        const notice = document.querySelector('.notice');
+        const primary = document.querySelector('.button[href]');
+        const redirect = document.querySelector('.redirect');
+        const countdown = document.getElementById('countdown');
+        const seconds = document.getElementById('countdown-seconds');
+        const bar = document.getElementById('countdown-bar');
+        const cancel = document.getElementById('cancel-redirect');
+        const copy = document.querySelector('[data-copy]');
+
+        if (!notice || !primary || !redirect || !countdown || !seconds || !bar || !cancel) return;
+
+        const destination = primary.href;
+        const total = Math.max(1, Number(notice.dataset.countdown) || 60);
+        let remaining = total;
+        let timer = null;
+        let copyTimer = null;
+
+        const paint = () => {
+          seconds.textContent = remaining;
+          bar.style.transform = `scaleX(${remaining / total})`;
+        };
+
+        const stopTimer = () => {
+          window.clearInterval(timer);
+          timer = null;
+        };
+
+        const tick = () => {
+          remaining -= 1;
+          if (remaining <= 0) {
+            stopTimer();
+            window.location.assign(destination);
+            return;
+          }
+          paint();
+        };
+
+        redirect.hidden = false;
+        paint();
+        timer = window.setInterval(tick, 1000);
+
+        cancel.addEventListener('click', () => {
+          stopTimer();
+          bar.style.transform = 'scaleX(0)';
+          bar.parentElement.hidden = true;
+          countdown.setAttribute('aria-live', 'polite');
+          countdown.textContent = 'Pengalihan otomatis dibatalkan. Tombol di atas tetap bisa dipakai.';
+        });
+
+        if (!copy) return;
+
+        const showCopied = () => {
+          copy.textContent = 'Alamat tersalin';
+          window.clearTimeout(copyTimer);
+          copyTimer = window.setTimeout(() => {
+            copy.textContent = 'Salin alamat';
+          }, 2000);
+        };
+
+        const fallbackCopy = () => {
+          const area = document.createElement('textarea');
+          area.value = destination;
+          area.setAttribute('readonly', '');
+          area.style.cssText = 'position:fixed;opacity:0;pointer-events:none';
+          document.body.appendChild(area);
+          area.select();
+          let ok = false;
+          try {
+            ok = document.execCommand('copy');
+          } catch {
+            ok = false;
+          }
+          area.remove();
+          if (ok) {
+            showCopied();
+          } else {
+            window.prompt('Salin alamat berikut:', destination);
+          }
+        };
+
+        copy.addEventListener('click', () => {
+          if (navigator.clipboard?.writeText) {
+            navigator.clipboard.writeText(destination).then(showCopied, fallbackCopy);
+          } else {
+            fallbackCopy();
+          }
+        });
+      })();
+    </script>
+  </body>
+
+</html>
