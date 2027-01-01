@@ -26,7 +26,8 @@
         <h1 class="title">Aplikasi ini sudah <em>pindah</em>.</h1>
 
         <p class="lead">
-          Aplikasi lama tidak dipakai lagi. Versi terbaru Aplikasi ini ada di alamat baru di bawah. Hapus Aplikasi lama
+          Aplikasi lama tidak dipakai lagi. Data lama tetap aman. Versi terbaru Aplikasi ini ada di alamat baru di
+          bawah. Hapus Aplikasi lama
           dan install aplikasi terbaru.
         </p>
 
@@ -93,7 +94,7 @@
         if ('serviceWorker' in navigator) {
           navigator.serviceWorker.getRegistrations().then((registrations) => {
             registrations.forEach((registration) => registration.unregister());
-          }).catch(() => {});
+          }).catch(() => { });
         }
 
         if (!notice || !copy) return;
